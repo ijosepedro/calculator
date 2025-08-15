@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Amor</title>
+    <!-- Inclui Tailwind CSS para facilitar a estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8e7f8; /* Um rosa claro para o fundo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Para garantir que os corações flutuem sem scroll */
+        }
+
+        /* Estilização para os corações flutuantes */
+        .heart {
+            position: absolute;
+            background-color: #ff69b4; /* Rosa choque */
+            transform: rotate(-45deg);
+            animation: float 5s ease-in-out infinite;
+            pointer-events: none; /* Ignora eventos do mouse para os corações */
+            z-index: 0; /* Coloca os corações atrás do conteúdo principal */
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 50%;
+        }
+
+        /* Animação de flutuação para os corações */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(-45deg) scale(1); opacity: 1; }
+            100% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 0.7; }
+        }
+
+        /* Animação para o botão pulsante */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .button-pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Estilo para a mensagem de infinito */
+        #infinityMessage {
+            font-size: 10rem; /* Tamanho grande para o símbolo de infinito */
+            color: #ef4444; /* Vermelho vibrante */
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            background-color: #fff; /* Fundo branco para contraste */
+            border-radius: 20px; /* Cantos arredondados */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Sombra suave */
+        }
+
+        /* Estilo para a mensagem de amor repetida */
+        #loveMessage {
+            font-size: 0.9rem; /* Fonte menor para caber muitas repetições */
+            color: #ef4444; /* Vermelho */
+            white-space: pre-wrap; /* Preserva espaços e quebras de linha */
+            word-wrap: break-word; /* Quebra palavras longas */
+            max-height: 100vh; /* Limita a altura para evitar overflow */
+            overflow-y: auto; /* Adiciona scroll se o conteúdo for muito grande */
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center; /* Centraliza o texto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Permite que o texto quebre em várias linhas */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corações flutuantes de fundo -->
+    <div class="heart w-8 h-8" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+    <div class="heart w-6 h-6" style="top: 30%; left: 80%; animation-delay: 1s;"></div>
+    <div class="heart w-7 h-7" style="top: 50%; left: 10%; animation-delay: 2s;"></div>
+    <div class="heart w-9 h-9" style="top: 70%; left: 50%; animation-delay: 0.5s;"></div>
+    <div class="heart w-5 h-5" style="top: 20%; left: 40%; animation-delay: 1.5s;"></div>
+    <div class="heart w-8 h-8" style="top: 60%; left: 90%; animation-delay: 2.5s;"></div>
+    <div class="heart w-7 h-7" style="top: 85%; left: 30%; animation-delay: 3s;"></div>
+
+
+    <!-- Seção do botão inicial -->
+    <div id="buttonSection" class="relative z-10 flex flex-col items-center justify-center p-6 bg-pink-300 rounded-3xl shadow-xl border-4 border-pink-400">
+        <button id="calculateLoveBtn"
+                class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 button-pulse text-2xl relative overflow-hidden">
+            Calcule o quanto seu namorado te ama
+            <!-- Pequenos corações de efeito no botão -->
+            <span class="absolute heart w-4 h-4" style="bottom: 10%; left: 10%; animation-delay: 0.2s; animation-duration: 2s;"></span>
+            <span class="absolute heart w-3 h-3" style="top: 20%; right: 15%; animation-delay: 0.8s; animation-duration: 1.8s;"></span>
+            <span class="absolute heart w-5 h-5" style="bottom: 30%; right: 5%; animation-delay: 0.5s; animation-duration: 2.5s;"></span>
+        </button>
+        <p class="mt-4 text-pink-800 text-lg italic">Clique já e faça o teste!  </p>
+    </div>
+
+    <!-- Seção da mensagem de infinito (escondida inicialmente) -->
+    <div id="infinitySection" class="hidden absolute inset-0 flex items-center justify-center bg-pink-100 rounded-3xl shadow-2xl m-4">
+        <div id="infinityMessage" class="text-center">
+            &infin;%
+        </div>
+    </div>
+
+    <!-- Seção da mensagem de amor repetida (escondida inicialmente) -->
+    <div id="loveSection" class="hidden absolute inset-0 flex items-center justify-center bg-pink-50 rounded-3xl shadow-2xl m-4">
+        <div id="loveMessage" class="w-full h-full p-8 text-pink-600 text-lg overflow-y-auto">
+            <!-- O texto "i love you ❤️" será inserido aqui pelo JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttonSection = document.getElementById('buttonSection');
+            const infinitySection = document.getElementById('infinitySection');
+            const loveSection = document.getElementById('loveSection');
+            const calculateLoveBtn = document.getElementById('calculateLoveBtn');
+            const loveMessage = document.getElementById('loveMessage');
+
+            // Função para gerar o texto "i love you ❤️" repetido
+            function generateLoveText(count) {
+                let text = '';
+                for (let i = 0; i < count; i++) {
+                    text += 'i love you ❤️ ';
+                    if ((i + 1) % 10 === 0) { // Adiciona uma quebra de linha a cada 10 repetições para melhor visualização
+                        text += '\n';
+                    }
+                }
+                return text;
+            }
+
+            // Evento de clique do botão
+            calculateLoveBtn.addEventListener('click', () => {
+                // 1. Esconde a seção do botão
+                buttonSection.classList.add('hidden');
+                // 2. Mostra a seção de infinito
+                infinitySection.classList.remove('hidden');
+
+                // 3. Define um tempo limite de 3 segundos para a próxima transição
+                setTimeout(() => {
+                    // 4. Esconde a seção de infinito
+                    infinitySection.classList.add('hidden');
+
+                    // 5. Gera e insere o texto de amor
+                    loveMessage.textContent = generateLoveText(10000); // Gera 10 mil repetições
+                    // 6. Mostra a seção de amor
+                    loveSection.classList.remove('hidden');
+                }, 3000); // 3000 milissegundos = 3 segundos
+            });
+        });
+    </script>
+</body>
+</html>
